@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="guess-2.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Number Guessing Game</h1>
+        <div class="game">
+            <p>Guess a number between 1 and 10</p>
+            <input type="number" id="guessInput" placeholder="ENTER NUMBER (0-10)">
+            <button onclick="showInput()" id="guessBtn">Guess</button>
+            <p id="result"></p>
+        </div>
+    </div>
+</body>
+</html>
+
+
+<script>
+    let guessInput = document.getElementById('guessInput')
+    let guessBtn = document.getElementById('guessBtn')
+    let result = document.getElementById('result')
+
+    function showInput() {
+        let inputValue = parseInt(guessInput.value);
+        const randomNumber = Math.floor(Math.random() * 10) * 1;
+
+        if (inputValue === randomNumber) {
+            result.innerHTML = `${randomNumber}-Correct`;
+            result.className = 'correct';
+        }
+
+        else if (inputValue >= 11 ) {
+            result.innerHTML = `Please enter a number from 1-10`;
+            result = 'wrong'
+        }
+        else if (inputValue !== randomNumber) {
+             result.innerHTML = `${randomNumber}-Wrong`;
+            result.className = 'wrong';
+        }
+    }
+</script>
